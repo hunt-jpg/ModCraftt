@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ModCraft</title>
+<style>
+:root{--bg:#0b1020;--card:#151d33;--line:#2b3757;--txt:#f2f5ff;--mut:#9aa6c4;--ok:#6ee36b;--gold:#ffd83d}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,#23386b,var(--bg) 60%) fixed var(--bg);color:var(--txt);font:16px system-ui,sans-serif}
+header,main{max-width:960px;margin:auto;padding:14px}
+.hero{text-align:center;padding:30px 12px 52px;border:3px solid #000;border-radius:14px;margin-top:10px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABACAIAAAAS6ev4AAACx0lEQVR4Xu2bP0scQRjGb4/7AHY2Ke0DAbuQQEAMJ4gIBsyfKoiNtqnzHVKlEAuxiaAiKphgIGkDgfQpr7nuPoGKLOzN7s47887N7t3uc8+vXGfem3mfm9+OgsnG2X2H4NLrJribI505CPhk3ZPz1gXyF4EnuIPtMAYMHnDy9hLtknW8VoFy311VUKQJTHKCj/qelX+4bsLWooDx9iQBewHoDsAWUhiwnfkK+GDVe2hzHL62jP94E1ZktsxXwJUwtZbtfK9gvVNbbd3UomgrMC2rla8rnvK7P8I+nwG3jNBzwoBbRmjAyd4t2h862sWXVxWsd/+nWGR6J5jUh+NYM2AEGDA4DBgcR8DJp9+8ZCHDdzA4DBgcBgwOAwaHAYPDgMFhwOAwYHAYMDgMGBwGDA4DBocBg8OAwWHA4DBgcBgwOAwYHAYMDgMGhwGDw4DBYcDgRAV8/e9l1p7+01/grWonUQGbhP5bI5kODBic5P3Ji2yLG8/8mj3/O9ayhFnHHK+p3zQ06w/tiYRUJ6ZvvTo0K+m67RqPWf+s5jLgAGYVUszn5hRt8mZ5rOtvf+xaXjq9y6b83+wGtKqTq980pP1Whaa3EuZcDbkTXIeuJWK+lW0nZu+hc6MCHgxHTxYXJmt36EKRiNl76Nzk8/bzIM2aWpYwdR2j8SagWX9oTySkOqGvv5yJm9BEUh+PAQ+GI/0HWAenD6U6QfWbiXcL5QHmE+/0jMJI/USJnKJNJM1WRYx26kaj3BhiehvaNyoanHHAg+HIK4SCdiQv6Z83GcmW2XNpQIp1mN7k7pF6REUTDKhocLoOFVh/5PZSWU368dlcx/2zXE1zq9eLsfC7QEGzmoVF7tfUu7WUY7+FV0O6FyoaHCoanJyiJQVpnrvlVsB9w5SuqdbbqUaJbkWnK3fo16q+bEfpRPf08o6ULbW+tqzrkQo+AHaEj8gA/ioTAAAAAElFTkSuQmCC) center bottom/cover;image-rendering:pixelated}
+h1{margin:0;font-size:clamp(38px,11vw,68px);color:#fff;text-shadow:4px 4px 0 #1d4d17,7px 7px 0 #000}
+.hero p{margin:10px 0 0;font-weight:800;color:#08233d}
+.top{display:flex;justify-content:flex-end}
+nav,.sub{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+button,.btn{background:var(--card);color:var(--txt);border:2px solid #000;box-shadow:inset 0 -4px 0 #0007,inset 0 2px 0 #fff2;border-radius:8px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .1s,filter .1s}
+button:hover,.btn:hover{filter:brightness(1.25)}
+button:active,.btn:active{transform:translateY(2px)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold)}
+button.on,button.main{background:#35903a}
+button:disabled{opacity:.5}
+#app{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;align-content:start}
+.full{grid-column:1/-1}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;overflow-wrap:anywhere;box-shadow:0 8px 20px #0005;min-width:0}
+.card h3{margin:4px 0}
+.card:hover{border-color:var(--ok)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ico{width:60px;height:60px;font-size:36px;display:flex;align-items:center;justify-content:center;background:#0b1020;border-radius:10px;overflow:hidden}
+.ico img{width:100%;height:100%;image-rendering:pixelated}
+input,textarea{width:100%;background:#0b1020;color:var(--txt);border:2px solid var(--line);border-radius:8px;padding:11px;font:inherit;margin:5px 0}
+.mut{color:var(--mut);font-size:14px}
+.warn{color:var(--gold);font-size:14px;text-align:center}
+.empty{text-align:center;font-size:18px;padding:34px;border:2px dashed var(--line);border-radius:14px}
+.msg{background:#0b1020;border-radius:8px;padding:8px 10px;margin:6px 0;white-space:pre-wrap}
+dialog{background:var(--card);color:var(--txt);border:3px solid #000;border-radius:14px;width:min(94vw,440px)}
+dialog::backdrop{background:#000a}
+.pix{width:22px;height:22px;vertical-align:-5px;margin-right:6px;image-rendering:pixelated}
+h1 img{width:.9em;height:.9em;vertical-align:-.1em;image-rendering:pixelated}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:24px}
+
+/* ===== texturas ===== */
+body{background:linear-gradient(#0b1020d9,#0b1020f2),url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAADBElEQVR4nD2TyU7yCgBGD7VAQVtasRZqBYPKwijsjMMT+H5uXPsYbk3QjTEaYiKagIAMZS5DtdD+i5vrtz27k/OFrq+vg2KxyPPzM47jABCLxRiNRsiyzObmJq7rMp1OWa1WCIJAJpPh8fGR3d1dhFAoxOPjI7Iso2kayWSS8XiMaZrM53NqtRrJZBLLstjY2ODi4oJms4lhGPi+j6goCq7r8vn5STQaJRwOI0kSi8UCRVEQRZH5fE4sFsM0Te7v7xmNRsRiMYrFIuLr6yuJRAJZlpFlmd/fXyRJotFooOs6tm0zHA6Jx+PE43EkSWJrawvLsiiVSgjHx8f4vs/+/j69Xo+dnR10XWd9fR3TNLm8vGQymeA4DqqqYlkWjuNQq9VQVZXQzc1NEAQB1WqVQqFApVJB13WCICASidDr9VAUBcdx8DyP2WyGqqpEIhEikQhis9kkk8lwcnJCt9tF0zT6/T7RaJRut0s4HGYymVAoFFgsFjSbTba3txmNRriui6BpGrZt47ounufh+z4/Pz+Ypkk4HCaZTJLP53l5eaFcLv/xdruNaZqIqVSK6XRKOp1GlmUEQWA8HhOLxUilUhiGwWKxwPM8NE3DcRxEUSSbzVIulxFHoxG2bWNZFvV6nSAIMAyD1WpFo9HAtm3i8TiqqmIYBsvlkr29PT4+PlhbW0MQRRHLsqhWq6RSKebzOZlMhkajQTKZ5Pz8nHa7ja7rvL+/EwqFKJfLSJKEoigInU6HRCLBcDjE9310Xefp6ekvoLe3N9LpNM1mE9d1OTg4YLFY8P39jed5CKenp3S7XTzPo9VqIQgCsizjOA7j8RjHcQiCAN/3EQSBXq9HPp9nuVz+56xUKqFpGrPZ7K9ASZJYLpdcXV1hGMbfgTKZDKFQiHq9TrFYxDAMQre3t4Hv+2SzWe7u7jg7O8N1XTqdDkEQYNs2hmEAMJlMyOVyTKdTBoMBg8EA4evri9lsxsPDA4qiMB6P6ff7/D9VVTk6OqLVapHL5ahUKjiOw2q14vDwkH8iP37zBFThVwAAAABJRU5ErkJggg==) 0 0/64px 64px,var(--bg);background-attachment:fixed;image-rendering:pixelated}
+.hero{position:relative;overflow:hidden;padding-bottom:84px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB60lEQVR4nHWSsYsTQRTGf7Ocl1S53DU5wWAuZ2Vz4WIVOEgZhLO7wi6VlYilJwgi6F9wWGhlZStcirM5wgWsgiRNCIRNFlZ2sqjJ7hZiDrNjcc6QbM7XzJtvvu+9782MCOZzRSJSQpAWYgn7ra5oi3gYx1gAG5bFhmWREoLUP4IWJIVhHBPGsSkitAMtTAthRMmYXYNbMoqQUcRMqWsJydFkFAGgddbA8wC46PeRUUQYxzhhyEwp0kIwU8rsnTA0XICB52F9efmMgefRbpyYyno97fXM/qLf59WDCucvntBunDDwPNY/vUecvX6qPpx95vb2Hdbv3eLhozd8fPecy/Y3qqVdGjLDVv47lT8pbPkT1w/I57JmFcdHFQVQLRUBsOUEANcPAMjnsrS6Iw72dlZwAEsnzc4QW04MAcAZT3H9YEUM0OqOcP2ANW2l1R0tHQIUtjdXhNppszMkn8tefSRNrpaKVEtFCtub1Gtl8rksznhqcGc8xZYTbDkhs3+I6weIt4/vq+Rcuze3TIceRe4yNE6c8ZSDvR2Ti+OjiloEk0X+F3oUCzBigOGPS1w/wJYTU0yP4YynRqxHsfSbatKN+S9z+63uiGqpSL1WptkZmtdYdLamk3qtvNQ1s39I4eup+Rf6DvS5bvoXV5UvovVXPe0AAAAASUVORK5CYII=) repeat-x bottom/48px 48px}
+.hero::before,.hero h1::after{content:"";position:absolute;bottom:48px;width:48px;height:48px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAdklEQVR4nGNgGAWDHPy/wfD/fz/Df/IN+D/9//////EawIJPckHDToZzN+bjtYQJn+S3b98YXrz7Qb4BXFxcDG8/fCHfAAYGBgZhAR7yDfj27Rsh8/EbcOPRB4YXr9+Tb4CRhhTDv3//yDfg3I1nDH/+/MFrAAAB8ysu2K4z2AAAAABJRU5ErkJggg==) center/48px 48px;filter:drop-shadow(0 0 10px #ffb02e)}
+.hero::before{left:8px}
+.hero h1::after{right:8px}
+.card{background:linear-gradient(#151d33ee,#151d33ee),url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAADBElEQVR4nD2TyU7yCgBGD7VAQVtasRZqBYPKwijsjMMT+H5uXPsYbk3QjTEaYiKagIAMZS5DtdD+i5vrtz27k/OFrq+vg2KxyPPzM47jABCLxRiNRsiyzObmJq7rMp1OWa1WCIJAJpPh8fGR3d1dhFAoxOPjI7Iso2kayWSS8XiMaZrM53NqtRrJZBLLstjY2ODi4oJms4lhGPi+j6goCq7r8vn5STQaJRwOI0kSi8UCRVEQRZH5fE4sFsM0Te7v7xmNRsRiMYrFIuLr6yuJRAJZlpFlmd/fXyRJotFooOs6tm0zHA6Jx+PE43EkSWJrawvLsiiVSgjHx8f4vs/+/j69Xo+dnR10XWd9fR3TNLm8vGQymeA4DqqqYlkWjuNQq9VQVZXQzc1NEAQB1WqVQqFApVJB13WCICASidDr9VAUBcdx8DyP2WyGqqpEIhEikQhis9kkk8lwcnJCt9tF0zT6/T7RaJRut0s4HGYymVAoFFgsFjSbTba3txmNRriui6BpGrZt47ounufh+z4/Pz+Ypkk4HCaZTJLP53l5eaFcLv/xdruNaZqIqVSK6XRKOp1GlmUEQWA8HhOLxUilUhiGwWKxwPM8NE3DcRxEUSSbzVIulxFHoxG2bWNZFvV6nSAIMAyD1WpFo9HAtm3i8TiqqmIYBsvlkr29PT4+PlhbW0MQRRHLsqhWq6RSKebzOZlMhkajQTKZ5Pz8nHa7ja7rvL+/EwqFKJfLSJKEoigInU6HRCLBcDjE9310Xefp6ekvoLe3N9LpNM1mE9d1OTg4YLFY8P39jed5CKenp3S7XTzPo9VqIQgCsizjOA7j8RjHcQiCAN/3EQSBXq9HPp9nuVz+56xUKqFpGrPZ7K9ASZJYLpdcXV1hGMbfgTKZDKFQiHq9TrFYxDAMQre3t4Hv+2SzWe7u7jg7O8N1XTqdDkEQYNs2hmEAMJlMyOVyTKdTBoMBg8EA4evri9lsxsPDA4qiMB6P6ff7/D9VVTk6OqLVapHL5ahUKjiOw2q14vDwkH8iP37zBFThVwAAAABJRU5ErkJggg==) 0 0/48px 48px}
+.card:hover{border-color:#5decea}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+select{background:#0b1020;color:var(--txt);border:2px solid var(--line);border-radius:8px;padding:11px;font:inherit}
+[hidden]{display:none!important}
+.quebra{position:fixed;pointer-events:none;z-index:99;background-size:32px 32px;image-rendering:pixelated}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><button id="login">Entrar</button></div>
+  <div class="hero"><h1><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABFUlEQVR4Xu2asQ3CMBREAVFRIoZgAroswRgMxBgskQoK6gyBKGmhxkWsk8XX5/xeG1mJ351d2FksAKBnlurkd9v9Wx0TyeM5SXNaRX5cRhCQMZVIquulXPPjbYz8PpnhMHyNqe0J3TcAAXLHzECAWaAyCJCVmbFW53O9T+qQ1HTfAASk7mcACAiQnBoEpI4nAAQESE4NAlLHE0D1TLCk9V7gfNzMTut0ec0+r1E7AyzpvgEIqFXKHfk8QF1jrXuG+j6V7huAALUybiDALVEVBKjG3ECAW6IqCFCNuYEAt0RVEKAacwMBbomqIEA15gYC3BJVQYBqzA0EuCWqggDVmBvy/wGt1O4Kf30XWNJ9AxDQWul/5wNunB+bb5F3fQAAAABJRU5ErkJggg==" alt=""> ModCraft</h1><p>Mods, texturas e plugins feitos pela galera</p></div>
+  <div id="demo" class="warn" hidden>MODO LOCAL: tudo fica salvo só neste aparelho. Para todos verem, configure o Supabase (veja LEIA-ME).</div>
+  <nav id="nav"></nav>
+  <div id="sub" class="sub"></div>
+  <input id="busca" type="search" placeholder="Pesquisar..." aria-label="Pesquisar">
+</header>
+<main id="app"></main>
+<footer>ModCraft · feito com ♥️ · Não é afiliado à Mojang nem à Microsoft</footer>
+<dialog id="dlg">
+  <h3>Exportar arquivo</h3>
+  <p>Toque abaixo e escolha o arquivo no gerenciador de arquivos.</p>
+  <input type="file" id="file" accept=".jar,.zip,.mcaddon,.mcpack">
+  <p id="status" class="mut"></p>
+  <button id="close">Fechar</button>
+</dialog>
+<dialog id="conta">
+  <h3 id="ctit">Entrar</h3>
+  <form id="cform">
+    <input id="nome" placeholder="Nome (ex.: steve_123)" autocomplete="username" autocapitalize="none" maxlength="20" required>
+    <p id="cinfo" class="mut">3 a 20 caracteres: letras, números e _</p>
+    <div id="senhas" hidden>
+      <input id="senha" type="password" placeholder="Senha (mínimo 6)" autocomplete="current-password">
+      <input id="senha2" type="password" placeholder="Repita a senha" autocomplete="new-password">
+    </div>
+    <p id="cerro" class="warn"></p>
+    <button class="main" id="cok">Continuar</button>
+    <button type="button" id="cfechar">Cancelar</button>
+  </form>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ===== CONFIGURAÇÃO (cole aqui os dados do seu projeto Supabase) =====
+const SUPABASE_URL = "https://junutaayycbowxxbbhtt.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_o8DF4jr1D8ggCQBztIh6kg_nL0I_xns";
+const OWNER = "_hunt1_";               // nome do dono
+const CONTATO = "botgg7742@gmail.com"; // recebe ideias aprovadas
+const DOMINIO = "@login.modcraft.app"; // interno, ninguém vê
+// Ícones próprios. Para trocar, coloque o endereço do seu PNG.
+const ICONES = {mod:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABnklEQVR4nO2avUoDQRSFo6RYESyEgJVrYcDWJo2Ftr6Eha8QC/EBUghBBEU7X8BKEFttrSwFFc0qFoopAmIQIdb3FjMMM7sn4Z6vu0wyOTncn5lNajVCCCGEWGWq7A+YW2+NUu43uLlNqnk65WaTCA1AC0CTvAfomm+eH4v14WNPxH+ffed+9ca8iF9390W89vMs4nxhRsSnF4XzO5rPABqAFoCm8nPA7/tH0Pvz7p5zffuyK+KzqzcR3xff7AEuaABaAJrSe0Asm62G6CHF4YlY1+eIXrsj4uHDC3uACxqAFoBm7HqArnl9tr+++xLx6OhAxPru8LS1I2LdE8xnAA1AC0BTRwvQNb+xKmvYd7bP2h3ZMzx3B435DKABaAFoKu8Bvjkfep+PxXwG0AC0ADSl94DYOR+Kvgv4MJ8BNAAtAE3yHoCe89lyHvR68xlAA9AC0ETXX9Vz3kfWXBJ6+LuABxqAFoAmuB5Dn9uXXfOxmM8AGoAWgMZbn+M251NjPgNoAFoAGm+9rizOOv/vP2k1rzGfATQALYAQQpD8A3H2cX50s2agAAAAAElFTkSuQmCC", textura:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAC/0lEQVR4nO1aMWtTYRR9L7zExPhaTSpGJaVaFzvYok5CQXARwdFBcRBXHRwK4g8QREVc7Cj+Bx10EMQuDrXYJeDQWgxqgzGJSXiEwosOLj2n+C6PUO7w3bOdcvPl9HLv/e69X/yFV5f+eNuQyWS2Uy+OY+C9Xs9LQqFQAN7pdICHYQi8VCoBHwwGwPv9fqIe1sufb7fbwKvVKn7ecxzmAG0B2gh834c/RFEEfDKsAB/bmwfOOVh7VAM+futg4vlcU85OnwIeFyaA1/sN4K1WC3ixWASey+WAD4dD4M5HgDlAW4A2gsoevIeXHywDn3syA/zD5xXg2Ww28QvyeawZv5/9BH707jHgzbgLvJzBvuFEeRL4+4cbwKNrWGO4L+kuNoE7HwHmAG0B2vCvzp+EWaA8ewEMfq2+TTygsoA5ufn4ayoBuZv7gG89x95/4s4R4M2n34FPVQ4A39jE3p/B9s5HgDlAW4A2/MXbuA+oNzpgUD20H/j0YewbXrz+CHx+Fu91Po8h5SyDa1TYwL6E9S6tfgFuNYBgDtAWoI2Ac5RzknNq7QfO35xTjLQ5Lp5HfUlI9vz/8Hnn544Ddz4CzAHaArThv7l/HfqAd5/WUx0wdvoy8O7Ky0R7zkEGf39ae65ZUl/jfASYA7QFaCOQcl7KwbVvS8DHhRyUcpb7Bu47JEg5z3A+AswB2gK0EUj35qj3LEOaDXifwJD2CwzbBwgwB2gL0MaOfYC0U5Mg2UvzftocH3VWcD4CzAHaArQRSAbSTo0hzfPc23PNuHHxTOL5/A4hzQq8r6jTvsL5CDAHaAvQhvg2yJB6fX47lO7hmoc1YsZL3k9I7xjS2yTbOx8B5gBtAdrw7105BzUgbU6NWhN2G1Lf4nwEmAO0BWhjxyyQ9jc+680t4Nk4+o/lP0g7Ra5BPBvwLCDNKtKs4HwEmAO0BWhDfBeQcpLvdWnvL53H4POlGiXNHgznI8AcoC1AG+JOkHOU71Upx3gnN0U7ud1+/7d9gABzgLYAbfwFmOIu8xfqPeMAAAAASUVORK5CYII=", plugin:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB40lEQVR4nH2STWgTURSFvwzBhmSiTMgjoOAPbuxq6qagboqLblUoLvwpgigiFKTgQiqCi7a4E7sRuvJnsiiFiMsRJJtQyCbMKlnY/CySEjIkmDRx2gTiIplnMg498Ljwzj33Pe45gb03t4aMMaMlKFhZrujzHLXqeOHHK17y6tIKBSvLjJaQ9yfxipd02s2ppk9m5kRe8ZKAbFo1TJbf7rBqmL58wcoSSD6aG06SAMf1MkkzzeONFJVKiVgszs7mMvcWFziVuCj7QqdjKCIaJre7xXG9PCV++u47lUoJgGbT5u6rzyTN9FRfbncLRdUEIhpm38pMiYvFXwDkXj6XQ+aWXssh+1YGEQ0TcG08bDVY36vxYduUL/uhWCqTMjZZu3YWVRP/bFQ1QTwUpN/vA3Amvw7AuexPABa+fQGgVj0gHgqiauL/HNjOQL70e3YNgOr8TQDStx9KznYG/jnQRQTHcQDobr8f1a8fAUiNfwSgi4h/DiYRefJiVB88A+DO+Ecu3BwEvSEC6HZ7/HEc2u02teqB7zLdMAV+rFwfNjo9ZhfvSxsBqp0jbGdAPBTEdgboIiLFbqDypjGy8bDVYHIIIH120ej0uKzfAJDiS+cvjJbohilvGlNiVRPyuGEDpBjgL82PHdMZYkGeAAAAAElFTkSuQmCC", ideia:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAA/klEQVR4nO3XParCYBCF4XwXq2Bxwc4VWLsqW3fgLix1F+Im0ppaUATxp5BgEYj1uIBzhHmfbkzxHQ7DgFUFAAAAAAAAAACyKOoHh7Yawg+7+L0stZn+lI/9IgpwB3DT34BhHW9AtQhTKYUboEQB7gBuI/WD29U+zE27UUcI0m8ABbgDuMlvQNd1Yb7c3+oIQfoNoAB3ADf5DajrOsy350sdIUi/ARTgDuAmvwHfJv9j6/vpN4AC3AHc7P8F3NJvAAW4A7jJb0B7fIb5cn2oIwTpN4AC3AHc5DdgPpuGuTmc1BGC9BtAAe4AbvIb0LTnMPd9r44QpN8ACnAHcPsALI0mFwMsXdEAAAAASUVORK5CYII=", sugestao:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABJElEQVR4Xu2asQ3CQBAEbUQFiCKgFhIqIKMqMiogoRYoAtECxD4kViv/v957O6kx8s/tnQ3+YTDGZGZkF7/d7D7sOS15vZ/UmlYtL65HLKDHqrQE9kvs+eP10fL6aG6n/eQcNBPSJ8AC6IyJ8TMDltbzCDQT0ifAAlCE1BnVeh4RZ0L6BFgAiow6FqBeYYQFIEPqrOcu8HL4/w3n+/R47c+zpE+ABbCRUcMC1CrKYgGsMTX8f4BaRVksgDWmhgWoVZTFAlhjavjdoFpFWSyANaaG9wipVZTFAlhjasAZEJm7nyC+ny8N2hcYSZ8ACygdwaUBZ0Dpnmd7tDbpE2ABtSPWO7P3B6D7em897+eAQPoWSC8APgeg3wK99zgifQIsAEVEnS8Ma0T3CPBA1AAAAABJRU5ErkJggg=="};
+// ====================================================================
+
+const sb = SUPABASE_URL ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+const $ = s => document.querySelector(s);
+const TABS = {oficial:"Mods", comunidade:"Mods da Comunidade", texturas:"Texturas", texturas_com:"Texturas da Comunidade", plugins:"Plugins", plugins_com:"Plugins da Comunidade", ideia:"Ideias", sugestao:"Sugestões"};
+// nome, extensões aceitas e se é área da comunidade
+const AREAS = {oficial:["mod",".jar,.zip,.mcaddon",false], comunidade:["mod",".jar,.zip,.mcaddon",true], texturas:["textura",".zip,.mcpack",false], texturas_com:["textura",".zip,.mcpack",true], plugins:["plugin",".jar",false], plugins_com:["plugin",".jar",true]};
+const MAX = 32*1024*1024;
+const mem = {mods:[], posts:[], messages:[], users:{}, sessao:null};
+let tab = "oficial", user = null, target = "comunidade", seq = 0;
+const isOwner = () => !!user && user.name === OWNER;
+
+// ===== salvamento local (IndexedDB guarda inclusive os arquivos) =====
+const abrirDB = () => new Promise((ok, no) => {
+  const r = indexedDB.open("modcraft", 1);
+  r.onupgradeneeded = () => r.result.createObjectStore("kv");
+  r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+});
+async function kv(modo, valor) {
+  const db = await abrirDB();
+  return new Promise((ok, no) => {
+    const tx = db.transaction("kv", modo), st = tx.objectStore("kv");
+    const r = modo === "readonly" ? st.get("mem") : st.put(valor, "mem");
+    tx.oncomplete = () => { db.close(); ok(r.result); };
+    tx.onerror = tx.onabort = () => { db.close(); no(tx.error); };
+  });
+}
+const salvar = () => kv("readwrite", mem).catch(() => alert("Não consegui salvar no aparelho (sem espaço ou aba anônima)."));
+const urls = new WeakMap();
+const urlDe = m => urls.get(m) || urls.set(m, URL.createObjectURL(m.blob)).get(m);
+
+const BOTOES = {"Oficiais": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAByklEQVR4nO2aMUsDQRCFLzGCjUVAK8FUItYih52lKEnhL7CwshFsFCzEWhsbQbAR/8FhxMJOwcLCVrGQFFYqQQQRxNN65mCXYb08zL6vm9zt7rvJvL1l95KEEEIIIbFSQQvwka3Uf1zXW0fdoGeohjTuB5gAtAA0tV4P6PO0Zn591t1fci36s84J0VcAE4AWgCZ4HWD19OJ+K3RIJ+21TMS+OSH6CmAC0ALQFPwR+p4eaIwGSgrju/Ms4q2lcxHv3uXimaOvACYALQBNRXu+eXgrbsg/t3sqyEp1aMd5XevfnD6R7f9c0T+DCUALQFPYD/i6XxXx4OSBiMueE3ye1mg9j8enIh6fS93jmUbrQ5gAtAA03j1B7THtUd+cEOrpl4szEb8/5ab+fERfAUwAWgAa87lAYZ0w1ZY35B0Zluzp4TH5H9YnZkzto68AJgAtAE1hDug+3Ih4pLHg7CD/WBYx2uN6D1DDPUEFE4AWgKamz86yRO4Rpon0tPU960N7XLO38ap+sXncR/QVwASgBaDx+kWfG6RNuXTQc4JeR2iKnnZj9bSV6CuACUALQGP2l+/7gcurN2f7sj1tJfoKYALQAgghhBBCUPwCZxJ30+Ei1oIAAAAASUVORK5CYII=", "Da Comunidade": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABiklEQVR4nO2asY2DQBBFfScKcEANJiVyEW7AGR1BAWSQQUoJZCZxZhmJlJgOfOnNctrRaGV/6fa/bAQLn6/5Y7T4cCCEEEJIrHyhBWgURfHyHW/bNugZvkMW/wdoAFoAmuTTN9Qy7XK5XLzH0zQV16uqyjQTou8AGoAWgCb4PSA003meB93/fr+L+na7iVqbCdF3AA1AC0Czywc606FYZ0L0HUAD0ALQJG7mm6YRJzyfz48KspJlmbf+YyaJ542+A2gAWgCa3X5A13Wivl6von73THAzrOHqqeta1OfzWdTjOIo6+g6gAWgBaNQ9wdCZEJrpvu9FvW2bd/3xeDTdL/oOoAFoAWjM3wW0meASmmkN93feSvQdQAPQAtDsZsA8z6I+nU7eC6Az7uodhsF7/jRN3BP8DQ1AC0CTuP+x0b4LaDPBivbuXpal6XpuxjWi7wAagBaAZvceYJ0JGuu6inpZFtN6a6atRN8BNAAtAI05X9pMeDwe3vXvzrSV6DuABqAFEEIIIYSg+AEWQ3ps01QexQAAAABJRU5ErkJggg==", "Baixar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABqElEQVR4nO2avUsDQRDFo9ioWBiIHxC0sbCwSaOVIHYBQVJZprOK/00KCYhY2CaihZ3YXmdhYSEIyYEYEQVJoY2pLGaVXZbdu5cw79fN7d3e4zEzu/dRKBBCCCFEKxNZ36C+Uf6JOd/ZfRpV82TMycYRGoAWgGYq9oRmzZ8cHYrx55e+iD9fH63zzZXWjCMXYv7+zJcYXV2aFvHxZdfaM9RnAA1AC0CT+z6g9zHwur5Z27KOX30/ifj0OhXxQ3fAHmCDBqAFoMm8B4RS3SyJHtLaOxDj5j6i0UlEfJO+swfYoAFoAWhGrgeYNW/u7W/v3kTc3t8WsfnsUG+di9jsCeozgAagBaCJ/j7AF7PmdypFMe7a2zc6ibi+WfO7v/oMoAFoAWhy7wGudd73eT4U9RlAA9AC0GTeA0LXeV/+fkdI/j3vF/UZQAPQAtBE7wHodX55ccHrfPUZQAPQAtAE11/e67yL3fK80MPvAg5oAFoAGu969H1vn3XNh6I+A2gAWgAaZ32O2jofG/UZQAPQAtA463V9Zdb6v/+41byJ+gygAWgBhBCCZAguTHHb0vVl+wAAAABJRU5ErkJggg==", "Apagar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACF0lEQVR4nO2br0tDURTH548krLzgLLbByoQXnGAWFgYDwSAYDQMXLDMKGowmg8GyJggqQ8HwsAtvhgXL4LUVJziDf8CsnjM918u98mXc82nf3bu7L4dzv/e97S2XUxQlZGZ8L1ipVMa+1/xOt9v16nnW52LTiBYAbQCN9X4y7fHb7QWiHz/XiS7k58T1F5MbcXzvIy+O22ZE8B2gBUAbQGPcL3zPN2sbZHzlqUP00umquN44GciGqsvi/GEyJPqtukX00VVCtCkTgu8ALQDaAJp52zfwPV+oFsT5fA/zPW47f+LTJq4b5OsETvAdoAVAG0BjnQHZ7jHR9+cnRNfZOW3KiNeDZ6JN1xH8OiDd3KcT2m3x/ZzgO0ALgDaAxjoD4jimLzQPieSZkLt7lzWzUGeZwDPkslwjuvir078RfAdoAdAG0FhnAIdnQnxxLc7v9XrieDoaEb3WOaMTylRGUSSuZyL4DtACoA2gcc4ATqlUIrrf7zutx8993wTfAVoAtAE01hnAz/GJewPP7Lw8EO07E4LvAC0A2gAa6wxI05To/84A054fsXsHW4LvAC0A2gAaYwb88Ps6eV6g0WiQQddrfxPFIv0WsM1+B9BnhCzRAqANoHH+PsD13sD1HHcl+A7QAqANoHF+9p4/R9hqtcg4zwSeGTwDsiwj2ve5zwm+A7QAaANo9D9DPhebRrQAaAOKoihIvgCZY4Kh8CGXJgAAAABJRU5ErkJggg==", "Aprovar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACJUlEQVR4nO2br0vDQRjGv4o2xeDaiiBiWfMfGDKYipgWhBUNIlhMJssQ7RPTMEyDYDDJUFd0IGjZMBlE1JVhUIO6pqDV99m4Y9zpg9z7aQ+3u++zl/fe7/3YokhRlJDp8j3gTnb4y/eYP5nbu/PqudvnYP8RDQDbAJse1wFwzk/l5l2HND8vKornudaE4DNAA8A2wMa5BjQaz8b2waElY/vH+7Gx/e3loaPndUrwGaABYBtg41wDkMfqDehloUfTE0LjHMf+v03wGaABYBtg470GJDKbQqeepM6XT5z6pwoO5toQfAZoANgG2HivAThnz64vhU5k9oXGvYCtf8rVIBB8BmgA2AbYeK8B67vnQvcNxYXGOY97gXz1Xuhm/VPoiqM/JPgM0ACwDbBpOVN3vdvDM7tkekzokcy4sf/twanQlXJN6Hg85uCu9R4h+AzQALANsLGuA/CuD8/sSoVDoRe2V4yfxzmO4LohmZbtWBOwxmB/9IcEnwEaALYBNta79Y3kgHFdgO/l2a01oXv7J4W27QUQrCFXpQuhbXeFq5VX43cMPgM0AGwDbKzrANsc2snGRI1ouesry7vBTmnWG0LjnLf5sxF8BmgA2AbYeP+N0FGu6DrknxJ8BmgA2AbYeP+/AO4dphdnRDu+123g/t/1vY8EnwEaALYBNt7vBl3BM70oqrX9nC+CzwANANsAG+/rAMR2pmjD93sfCT4DNABsA2y+ATa3moEMq8LQAAAAAElFTkSuQmCC", "Atualizar verificação": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABQklEQVR4nO3ZP0rEUBDH8finCFoEKxfSioLd5gaWFp7AM+0Ntt0TeAAPsOB2KeyDLhZBQUkj2jq/YrPZCTvI+366ITAZhjfv5U+WAQAAAACA1ByMnbC8n/6MnfOvZrEatebDMZP9RzQguoBox94EOvMXt2fmel7mrvxd05m4rSfmfl+rV9eekPwKoAHRBUQbPD99M//+9G3iojoycd+eoDPfl285q008dE9IfgXQgOgCormfA3Sm89JeXz98bryudObP7053rm0bya8AGhBdQDT3HqD0HH9bf9h4bmPV1i8mLqprE3vfLVTyK4AGRBcQzb0H6DmvM68zPZQ+61/eXLnyqeRXAA2ILiCaew/Q9/PnmW/mh94ve/TlS34F0IDoAqK5/7PpN0I9973f7U+mk43/Gvkv4EQDogsAAAAAAADYt1/eiUnNigJW7AAAAABJRU5ErkJggg=="};
+function el(tag, props = {}, ...kids) {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids.filter(k => k !== null && k !== false));
+  if (tag === "button" || tag === "a") {
+    const k = Object.keys(BOTOES).find(n => e.textContent.startsWith(n));
+    if (k) e.prepend(Object.assign(document.createElement("img"), {className:"pix", alt:"", src:BOTOES[k]}));
+  }
+  return e;
+}
+const check = r => { if (r.error) throw r.error; return r.data; };
+
+async function list(table, filter) {
+  if (!sb) return mem[table].filter(x => Object.entries(filter).every(([k,v]) => x[k] === v)).slice().reverse();
+  return check(await sb.from(table).select("*").match(filter).order("created_at", {ascending:false}));
+}
+async function insert(table, row) {
+  if (!sb) { mem[table].push({id:++seq, author_name:user.name, status:"aberta", ...row}); return salvar(); }
+  check(await sb.from(table).insert(row));
+}
+async function apagar(table, x) {
+  if (sb) return check(await sb.from(table).delete().eq("id", x.id));
+  mem[table].splice(mem[table].indexOf(x), 1);
+  if (table === "posts") mem.messages = mem.messages.filter(m => m.post_id !== x.id);
+  await salvar();
+}
+
+// Lê os dados reais de dentro do mod
+async function readMod(file) {
+  const info = {arquivo:file.name, nome:"", descricao:"", teclas:[], icone:"", itens:[]};
+  let zip;
+  try { zip = await JSZip.loadAsync(file); } catch { throw new Error("Arquivo inválido: não consegui abrir o mod."); }
+  const text = async p => zip.file(p) ? zip.file(p).async("string") : null;
+  let icon = "";
+  const perigoso = Object.keys(zip.files).find(p => /\.(exe|bat|cmd|scr|vbs|ps1|msi|lnk)$/i.test(p));
+  if (perigoso) throw new Error("Arquivo bloqueado: contém um programa suspeito (" + perigoso + ").");
+  const yml = await text("plugin.yml") || await text("paper-plugin.yml");
+  if (yml) {
+    const get = k => (yml.match(new RegExp("^" + k + ":[ \\t]*[\"']?(.*?)[\"']?\\s*$", "m")) || [])[1] || "";
+    info.nome = get("name"); info.descricao = get("description");
+    const bloco = (yml.split(/^commands:\s*$/m)[1] || "").split(/^\S/m)[0];
+    info.teclas = [...bloco.matchAll(/^ {2}([\w-]+):/gm)].map(m => "/" + m[1]);
+  }
+  try {
+    const meta = await text("pack.mcmeta");
+    if (meta) { const d = JSON.parse(meta).pack?.description; if (typeof d === "string") info.descricao = d; }
+  } catch {}
+  try {
+    const fab = await text("fabric.mod.json");
+    if (fab) { const j = JSON.parse(fab); info.nome = j.name || ""; info.descricao = j.description || ""; icon = typeof j.icon === "string" ? j.icon : ""; }
+    const man = await text("manifest.json");
+    if (man) { const h = JSON.parse(man).header || {}; info.nome = h.name || ""; info.descricao = h.description || ""; }
+  } catch {}
+  const toml = await text("META-INF/neoforge.mods.toml") || await text("META-INF/mods.toml");
+  if (toml) {
+    const get = k => (toml.match(new RegExp(k + "\\s*=\\s*(?:'''([\\s\\S]*?)'''|\"([^\"]*)\")")) || []).slice(1).find(Boolean) || "";
+    info.nome = get("displayName"); info.descricao = get("description").trim(); icon = get("logoFile");
+  }
+  for (const p of Object.keys(zip.files).filter(p => /lang\/(pt_br|en_us)\.(json|lang)$/i.test(p)).sort()) {
+    try {
+      const raw = await text(p);
+      const obj = p.endsWith(".json") ? JSON.parse(raw) : Object.fromEntries(raw.split("\n").filter(l => l.includes("=")).map(l => l.split("=")));
+      for (const [k,v] of Object.entries(obj)) {
+        if (/^key\.(?!categor)/.test(k)) info.teclas.push(String(v));
+        else if (/^(item|block|entity)\./.test(k)) info.itens.push(String(v));
+      }
+    } catch {}
+  }
+  info.teclas = [...new Set(info.teclas)].slice(0,20);
+  info.itens = [...new Set(info.itens)].slice(0,40);
+  const png = zip.file(icon) || zip.file("pack_icon.png") || zip.file("pack.png");
+  if (png && (await png.async("uint8array")).length < 150000) info.icone = "data:image/png;base64," + await png.async("base64");
+  return info;
+}
+
+async function analyze(file, tipo) {
+  const i = await readMod(file);
+  i.tipo = tipo;
+  let ai = null;
+  if (sb) {
+    const {icone, ...dados} = i;
+    const r = await sb.functions.invoke("analisar", {body:dados}).catch(e => ({error:e}));
+    if (!r.error && r.data && !r.data.error) ai = r.data;
+  }
+  return {
+    nome: ai?.nome || i.nome || file.name.replace(/\.[^.]+$/, ""),
+    emoji: ai?.emoji || {mod:"🧩", textura:"🎨", plugin:"🔌"}[tipo],
+    icone: i.icone,
+    funciona: ai?.funciona || i.descricao || (i.itens.length ? "Adiciona: " + i.itens.join(", ") : "O arquivo não traz descrição."),
+    teclas: ai?.teclas || (tipo === "textura" ? "Ative em Opções > Pacotes de Recursos." : tipo === "plugin" ? (i.teclas.length ? "Comandos: " + i.teclas.join(", ") : "Nenhum comando encontrado. Coloque na pasta plugins do servidor.") : i.teclas.length ? "Ações com tecla: " + i.teclas.join(", ") + ". Veja em Opções > Controles." : "Nenhuma tecla encontrada no arquivo."),
+    tipo,
+    dicas: ai?.dicas || "",
+    ia: !!ai
+  };
+}
+
+$("#file").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const say = t => $("#status").textContent = t;
+  e.target.disabled = true;
+  try {
+    const [tipo, ext] = AREAS[target];
+    if (!ext.split(",").some(x => f.name.toLowerCase().endsWith(x))) throw new Error("Aqui só aceita " + ext);
+    if (f.size > MAX) throw new Error("O limite é 32 MB.");
+    say("Analisando o mod...");
+    const a = await analyze(f, tipo);
+    say("Enviando...");
+    let path = "";
+    if (sb) {
+      path = `${user.id}/${Date.now()}-${f.name.replace(/[^\w.-]/g,"_")}`;
+      check(await sb.storage.from("mods").upload(path, f));
+    }
+    if (sb) {
+      const ins = await sb.from("mods").insert({section:target, path, info:a}).select("id").single();
+      if (ins.error) { await sb.storage.from("mods").remove([path]); throw ins.error; }
+      say("Verificando vírus...");
+      await sb.functions.invoke("verificar", {body:{id:ins.data.id}});
+    } else await insert("mods", {section:target, path, info:a, blob:f});
+    $("#dlg").close(); render();
+  } catch (err) { say("Erro: " + err.message); }
+  e.target.disabled = false; e.target.value = "";
+};
+$("#close").onclick = () => $("#dlg").close();
+
+function modCard(m) {
+  const a = m.info;
+  const baixar = !sb ? el("a", {className:"btn", href:urlDe(m), download:m.info.arquivo || m.blob.name, textContent:"Baixar"})
+    : m.scan === "limpo" ? el("button", {textContent:"Baixar", onclick:() => act(async () => {
+        location.href = check(await sb.storage.from("mods").createSignedUrl(m.path, 60, {download:true})).signedUrl;
+      })})
+    : m.scan === "pendente" ? el("button", {textContent:"Atualizar verificação", onclick:() => act(async () => { check(await sb.functions.invoke("verificar", {body:{id:m.id}})); })})
+    : null;
+  const selo = !sb ? "Modo local: sem antivírus" : {limpo:"Nenhuma ameaça encontrada no VirusTotal", pendente:"Em verificação: só você e o dono veem", bloqueado:"Bloqueado pelo antivírus"}[m.scan];
+  const icon = el("div", {className:"ico"});
+  if (/^data:image\/png;base64,/.test(a.icone)) icon.append(el("img", {src:a.icone, alt:""})); else icon.append(el("img", {src:ICONES[a.tipo || "mod"], alt:""}));
+  return el("div", {className:"card"},
+    el("div", {className:"row"}, icon, el("h3", {textContent:a.nome})),
+    el("p", {textContent:a.funciona}),
+    !sb ? null : m.scan === "pendente" && isOwner() ? el("button", {textContent:"Liberar (dono)", onclick:() => act(async () => {
+      if (confirm("Liberar sem o antivírus?")) check(await sb.from("mods").update({scan:"limpo"}).eq("id", m.id));
+    })}) : null,
+    el("p", {textContent:"Controles: " + a.teclas}),
+    a.dicas ? el("p", {textContent:"Dica: " + a.dicas}) : null,
+    el("p", {className:"mut", textContent:`Mod feito por ${m.author_name} ♥️ · ${a.ia ? "análise por IA, pode conter erros" : "dados lidos do arquivo, sem IA"}`}),
+    el("p", {className:"warn", textContent:selo}),
+    el("div", {className:"row"},
+      baixar,
+      isOwner() ? el("button", {textContent:"Apagar", onclick:() => act(async () => {
+        if (!confirm("Apagar este arquivo?")) return;
+        await apagar("mods", m);
+        if (sb) await sb.storage.from("mods").remove([m.path]);
+      })}) : null));
+}
+
+async function postCard(p) {
+  const msgs = (await list("messages", {post_id:p.id})).reverse();
+  const input = el("input", {placeholder:"Escreva uma mensagem...", maxLength:2000});
+  const nome = p.kind === "ideia" ? "ideia" : "sugestão";
+  const card = el("div", {className:"card"},
+    el("h3", {textContent:p.title}),
+    el("p", {className:"mut", textContent:`${p.author_name} · ${p.status}`}),
+    el("div", {className:"msg", textContent:p.body}),
+    ...msgs.map(m => el("div", {className:"msg"}, el("b", {textContent:m.author_name + ": "}), m.body)));
+  if (p.status !== "fechada") card.append(input, el("button", {textContent:"Enviar", onclick:() => act(async () => {
+    if (input.value.trim()) await insert("messages", {post_id:p.id, body:input.value.trim()});
+  })}));
+  if (isOwner()) {
+    const set = status => act(async () => {
+      if (sb) check(await sb.from("posts").update({status}).eq("id", p.id)); else { p.status = status; await salvar(); }
+    });
+    const row = el("div", {className:"row"});
+    if (p.status === "aberta") row.append(el("button", {className:"main", textContent:"Aprovar " + nome, onclick:() => set("aprovada")}));
+    if (p.status !== "fechada") row.append(el("button", {textContent:"Fechar " + nome, onclick:() => set("fechada")}));
+    if (p.status === "aprovada") {
+      const q = new URLSearchParams({view:"cm", fs:"1", to:CONTATO, su:`${nome.toUpperCase()} aprovada: ${p.title}`, body:`De: ${p.author_name}\n\n${p.body.slice(0,1500)}`});
+      row.append(el("a", {className:"btn", target:"_blank", rel:"noopener", href:"https://mail.google.com/mail/?" + q, textContent:"Mandar pro meu Gmail"}));
+    }
+    row.append(el("button", {textContent:"Apagar", onclick:() => act(async () => { if (confirm("Apagar esta conversa?")) await apagar("posts", p); })}));
+    card.append(row);
+  }
+  return card;
+}
+
+async function act(fn) {
+  try { await fn(); await render(); } catch (e) { alert("Erro: " + e.message); }
+}
+
+// ===== Modrinth =====
+let painelMr;
+const getJSON = async u => { const r = await fetch(u); if (!r.ok) throw new Error("Modrinth respondeu " + r.status); return r.json(); };
+function modrinth() {
+  if (painelMr) return painelMr;
+  const q = el("input", {type:"search", placeholder:"Buscar no Modrinth..."});
+  const ver = el("input", {placeholder:"Versão do Minecraft (vazio = todas)"});
+  const loader = el("select", {}, ...["", "fabric", "forge", "neoforge", "quilt"].map(v => el("option", {value:v, textContent:v || "Qualquer loader"})));
+  const lista = el("div", {className:"grade"}), aviso = el("p", {className:"mut"});
+  const mais = el("button", {textContent:"Carregar mais", hidden:true});
+  let pagina = 0, pedido = 0;
+  async function baixar(p, b, v, l) {
+    b.disabled = true;
+    const janela = window.open("", "_blank");
+    try {
+      const f = new URLSearchParams();
+      if (v) f.set("game_versions", JSON.stringify([v]));
+      if (l) f.set("loaders", JSON.stringify([l]));
+      const vs = await getJSON(`https://api.modrinth.com/v2/project/${encodeURIComponent(p.project_id)}/version?${f}`);
+      const escolhida = vs.find(x => x.version_type === "release") || vs[0];
+      const arq = escolhida?.files.find(x => x.primary) || escolhida?.files[0];
+      if (!arq) throw new Error("Não há arquivo para essa versão/loader.");
+      if (janela) janela.location.href = arq.url; else location.href = arq.url;
+    } catch (e) { janela?.close(); alert("Erro: " + e.message); }
+    b.disabled = false;
+  }
+  function cartao(p, v, l) {
+    const b = el("button", {className:"main", textContent:"Baixar"});
+    b.onclick = () => baixar(p, b, v, l);
+    return el("div", {className:"card"},
+      el("div", {className:"row"}, el("div", {className:"ico"}, el("img", {src:p.icon_url || ICONES.mod, alt:"", loading:"lazy"})), el("h3", {textContent:p.title})),
+      el("p", {textContent:p.description}),
+      el("p", {className:"mut", textContent:`por ${p.author} · ${p.downloads.toLocaleString("pt-BR")} downloads`}),
+      el("div", {className:"row"}, b, el("a", {className:"btn", target:"_blank", rel:"noopener", textContent:"Ver página", href:"https://modrinth.com/mod/" + encodeURIComponent(p.slug)})));
+  }
+  async function buscar(novo) {
+    const meu = ++pedido, v = ver.value.trim(), l = loader.value;
+    if (novo) { pagina = 0; lista.replaceChildren(); }
+    aviso.textContent = "Buscando..."; mais.hidden = true;
+    const facets = [["project_type:mod"]];
+    if (v) facets.push(["versions:" + v]);
+    if (l) facets.push(["categories:" + l]);
+    try {
+      const d = await getJSON("https://api.modrinth.com/v2/search?" + new URLSearchParams({query:q.value.trim(), facets:JSON.stringify(facets), limit:20, offset:pagina * 20, index:q.value.trim() ? "relevance" : "downloads"}));
+      if (meu !== pedido) return;
+      lista.append(...d.hits.map(p => cartao(p, v, l)));
+      aviso.textContent = d.total_hits ? "" : "Nada encontrado.";
+      pagina++; mais.hidden = pagina * 20 >= d.total_hits;
+    } catch (e) { if (meu === pedido) aviso.textContent = "Erro: " + e.message; }
+  }
+  let espera;
+  q.oninput = ver.oninput = () => { clearTimeout(espera); espera = setTimeout(() => buscar(true), 400); };
+  loader.onchange = () => buscar(true);
+  mais.onclick = () => buscar(false);
+  painelMr = el("div", {}, q, ver, loader, aviso, lista, mais);
+  buscar(true);
+  return painelMr;
+}
+
+let turn = 0;
+async function render() {
+  const mine = ++turn;
+  const GRUPOS = [["Mods","oficial","comunidade"],["Texturas","texturas","texturas_com"],["Plugins","plugins","plugins_com"],["Modrinth","modrinth"],["Ideias","ideia"],["Sugestões","sugestao"]];
+  const botao = (nome, k, on) => el("button", {textContent:nome, className:on ? "on" : "", onclick:() => { tab = k; $("#busca").value = ""; render(); }});
+  const atual = GRUPOS.find(g => g.includes(tab, 1));
+  $("#nav").replaceChildren(...GRUPOS.map(g => {
+    const b = botao(g[0], g[1], g === atual);
+    b.prepend(el("img", {className:"pix", alt:"", src:ICONES[AREAS[g[1]]?.[0] || g[1]] || ICONES.mod}));
+    return b;
+  }));
+  $("#sub").replaceChildren(...(atual.length > 2 ? [botao("Oficiais", atual[1], tab === atual[1]), botao("Da Comunidade", atual[2], tab === atual[2])] : []));
+  $("#login").textContent = user ? `Sair (${user.name}${isOwner() ? " 👑" : ""})` : "Entrar / Criar conta";
+  $("#busca").hidden = tab === "modrinth";
+  const out = [];
+  try {
+    if (tab === "modrinth") out.push(modrinth());
+    else if (AREAS[tab]) {
+      const section = tab, [tipo, ext, aberta] = AREAS[tab];
+      if (aberta) out.push(el("p", {className:"warn", textContent:"Enviado por jogadores. O antivírus reduz o risco, mas não garante 100%."}));
+      if (user && (aberta || isOwner())) out.push(el("button", {className:"main", textContent:"+ Adicionar " + tipo, onclick:() => { target = section; $("#file").accept = ext; $("#status").textContent = ""; $("#dlg").showModal(); }}));
+      else if (!user) out.push(el("p", {className:"mut", textContent:"Entre para participar."}));
+      const mods = await list("mods", {section});
+      out.push(...mods.map(modCard));
+      if (!mods.length) out.push(el("p", {className:"empty", textContent:"Nada aqui ainda. Seja o primeiro!"}));
+    } else {
+      const kind = tab;
+      if (!user) out.push(el("p", {textContent:"Entre para enviar e conversar com o dono do site."}));
+      else {
+        const t = el("input", {placeholder:"Título", maxLength:100});
+        const b = el("textarea", {placeholder:"Explique aqui...", rows:3, maxLength:2000});
+        out.push(el("div", {className:"card"}, t, b, el("button", {className:"main", textContent:"Enviar " + (kind === "ideia" ? "ideia" : "sugestão"), onclick:() => act(async () => {
+          if (t.value.trim() && b.value.trim()) await insert("posts", {kind, title:t.value.trim(), body:b.value.trim()});
+        })})));
+        out.push(...await Promise.all((await list("posts", {kind})).map(postCard)));
+      }
+    }
+  } catch (e) { out.push(el("p", {className:"warn", textContent:"Erro: " + e.message})); }
+  for (const e of out) if (!e.matches(".card") || e.querySelector("textarea")) e.classList.add("full");
+  if (mine === turn) { $("#app").replaceChildren(...out); filtrar(); }
+}
+
+function filtrar() {
+  const q = $("#busca").value.toLowerCase();
+  document.querySelectorAll("#app .card").forEach(c => c.hidden = !c.querySelector("textarea") && !c.textContent.toLowerCase().includes(q));
+}
+$("#busca").oninput = filtrar;
+
+// ===== conta: nome + senha =====
+let etapa = null; // null | "entrar" | "criar"
+const resumo = async t => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, "0")).join("");
+function passo(e) {
+  etapa = e; $("#cerro").textContent = "";
+  $("#senhas").hidden = !e; $("#senha2").hidden = e !== "criar";
+  $("#ctit").textContent = e === "criar" ? "Crie sua senha" : e ? "Digite sua senha" : "Entrar";
+  $("#cok").textContent = e === "criar" ? "Criar conta" : e ? "Entrar" : "Continuar";
+}
+$("#login").onclick = async () => {
+  if (user) {
+    if (sb) await sb.auth.signOut();
+    else { user = null; mem.sessao = null; await salvar(); render(); }
+    return;
+  }
+  $("#cform").reset(); passo(null); $("#conta").showModal();
+};
+$("#cfechar").onclick = () => $("#conta").close();
+$("#nome").oninput = () => { if (etapa) { $("#senha").value = $("#senha2").value = ""; passo(null); } };
+$("#cform").onsubmit = async e => {
+  e.preventDefault();
+  const nome = $("#nome").value.trim().toLowerCase(), senha = $("#senha").value;
+  $("#cok").disabled = true;
+  try {
+    if (!/^[a-z0-9_]{3,20}$/.test(nome)) throw new Error("Nome inválido: use 3 a 20 letras, números ou _");
+    if (!etapa) {
+      const existe = sb ? check(await sb.rpc("nome_existe", {n:nome})) : Object.hasOwn(mem.users, nome);
+      passo(existe ? "entrar" : "criar"); $("#senha").focus();
+    } else {
+      if (senha.length < 6) throw new Error("A senha precisa de pelo menos 6 caracteres.");
+      if (etapa === "criar" && senha !== $("#senha2").value) throw new Error("As senhas não são iguais.");
+      if (sb) {
+        const cred = {email:nome + DOMINIO, password:senha};
+        const r = etapa === "criar" ? await sb.auth.signUp(cred) : await sb.auth.signInWithPassword(cred);
+        if (r.error) throw new Error(/invalid login/i.test(r.error.message) ? "Senha errada." : r.error.message);
+        if (!r.data.session) throw new Error("Desligue 'Confirm email' no Supabase (veja LEIA-ME).");
+      } else {
+        const h = await resumo(nome + ":" + senha);
+        if (etapa === "criar") mem.users[nome] = h;
+        else if (mem.users[nome] !== h) throw new Error("Senha errada.");
+        user = {id:nome, name:nome}; mem.sessao = nome; await salvar(); render();
+      }
+      $("#conta").close();
+    }
+  } catch (err) { $("#cerro").textContent = err.message; }
+  $("#cok").disabled = false;
+};
+
+async function iniciar() {
+  $("#app").textContent = "Carregando...";
+  if (sb) sb.auth.onAuthStateChange((_, s) => {
+    const u = s?.user;
+    user = u ? {id:u.id, name:u.email.split("@")[0]} : null;
+    setTimeout(render);
+  });
+  else {
+    $("#demo").hidden = false;
+    try {
+      Object.assign(mem, await kv("readonly"));
+      seq = Math.max(0, ...[...mem.mods, ...mem.posts, ...mem.messages].map(x => x.id));
+      if (mem.sessao) user = {id:mem.sessao, name:mem.sessao};
+      navigator.storage?.persist?.();
+    } catch { $("#demo").textContent = "Este navegador não deixa salvar (aba anônima?)."; }
+  }
+  render();
+}
+iniciar();
+</script>
+<script>
+// Rachadura de "quebrar bloco" ao tocar num botão
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const fases = ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAN0lEQVR4nGP8//8/IwMFgIkSzaMG0MMAOzu7fxQZEBcXR9AQFnySKSkpTAwMDHgNYBxNiYPAAACduwzT27BD1QAAAABJRU5ErkJggg==', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAUklEQVR4nO2SMQrAUAhD46fX0qNk8v5HMN26fTs4fCgVnILJI2iSDINZk+OvG0REnSUg+VB0NNdOyMwFoCKiSO4RJFm37q5Of+2gTQdg/yvPDW6gp0ENF6puhQAAAABJRU5ErkJggg==', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAY0lEQVR4nNWTUQqAMAxD1+G1mqP0Yr3NDrbnv7gpDFED/UtCEqgBVhZQV8QfN5DU301whKR+lmobCSKiSOqttSqpR8Q5EbDRZSbuTmYy4kwNAHP3oRiwZ0ecdr+7wVVF+/8z7bZ2ooOk+6B1AAAAAElFTkSuQmCC', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAfklEQVR4nNWTSwrAIAxEm9JrZY6SlbfKzqN4MKerSivan3TRQEBCfMwMKiRlGqh55PL3AAD5NQBANrNrCSSl1arKqzNJWe5IN7Myq1U1AdsSgJxSmmOMZRZCONruWSAp7k5Vpbuzt3MKaHmue/gdNDPY/O/zeAzohlaV/P8zrdisp4km9rM8AAAAAElFTkSuQmCC', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAl0lEQVR4nKVTQQ7EIAjUpt+Sp3DyV3riKTxM9kRDkZp2JSFBkHGYYBaRnDbs2Gl+BQAA428AABiIuH5BRHLkpRRprYnGvqbxkkGtdap7Vmd0wecQ8coj4g349M0WHQAGMx9ElDQ/sbKz6cz2bLWI/FHESLDItxdpElFntwKuLEd/ofd+ARBRYuZHpiEDp/RylUMGX2xbxB849rf0NR0IkQAAAABJRU5ErkJggg==', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAn0lEQVR4nKVTwQ3EMAgjVdcKo/DKVvwYJYOFeyFxBFJVtYSKSLFsp22q2uADri/LRwJEXPa0PsNdHRARIOIiorMEVW1Z9d6VmdX6eGazTQEirjnnBQAwxtgsRlWphejZ7Fjvie+46NlNjYiAzTdVmWcrZtZs7gv8y1WY1fIfQbX0RFB+Bz60E1r8F2KQIgJ2rSmipCrIVxk8kfraLLzFD7exRt0CAQamAAAAAElFTkSuQmCC', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAqUlEQVR4nKWSQQ7FIAhExfRachRW3sqdR/Fg0E1pkA8mP53ENE7qdHwURATKB9XIRET+FEBEbwgi8inwiszeey2lMCIyEZ0riAjY1VoTfY4xxHr2HfXCBq7JJt8qDPB3tkyIaAsGO0afPucsa62qvu5t+OUPu9rs/N9pRPAiqNl6v6bV7X0zJlYQ/cr2gAZHE9kYeBaqCFwacAKpm3QKWtdXTek/Chn8oxtVgK9NLtKc5QAAAABJRU5ErkJggg==', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA2UlEQVR4nKWSQQ4DIQhFcTLXkqO48lbMiqN4MH43xSDapkknMVEGHvChACj0x3dlAzMbM9uvgDsbWmsTNMa4HDbG2JItgIOjMbM5MFc5/QAUAEVEICKotQJAqbVCRObd7fk9K+i9X0REqmrZlluL902D2E4MVlVSVWutRbCVOMbcs6qSC+mQTczYV+zZdTnZ41kAGZSDosgbwIOyU55AhAMoiwYnEV0TVSWifaHuvBifhCSi43rfnsWzpjERvTfSH733BTBbeJ7HUsavo10qeJPncsQMp4ri/xensB90ksFwGAAAAABJRU5ErkJggg==', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA7ElEQVR4nHVSwZHEIAxTmLQVSuHlruBFKS4M32NXjOJjmWESwJYl2YiI67Sf54mIuHrvcXrnPXISd04kIL/cNwDUWpe7l9YauOacMDPUWhcA8K21tuMBAKTDykqRTH6x2RI0UKkyMYPr+SYtMytf6osyeKcSaq1L/z80ZFEzAFDnGGPNOTcQgccYbwBFp5HuXnjPsxaE6lLN2chTC19zcDIvJ2WTI+JCnjgNOnUgs7p675G1qZH0hCbSE8bfZla0db+MBPAPFAD2HOjIav8BLGVkZq/33UZtlc7AiZG+30rri7yrSdUXIwK7e/kDR2KlzJXowZUAAAAASUVORK5CYII=', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA6UlEQVR4nHVTQRLEIAhLO34Ln9ITv9KTT/FhsodtnCzjehKENAkUEXFFxGVmwbvGrbXQOOcL3vM8D2qtS2MAcPcbh8N8AYBa65pz3gA2wBgD7r5BCcgPvfUA6ZhZqAzmWmtBuie5YCMLVavq1yaNS9Y6xlhZp0qotS69f2nIUSOps/e+xhgbiMC993WZWbBY0Wmk5hn/jEO155n/y6sXyM5qQ246mYy8WVp0mkBmdbXWIms7bSRNpCesL+5+6+j+GalbqmtfckLH9J6ljNyd7wsA9h7oqHQHToz0ff+NL/oP1ZTfjAg857w/rrp+XML+PVUAAAAASUVORK5CYII='];
+  fases.forEach(s => new Image().src = s);
+  addEventListener("pointerdown", e => {
+    const b = e.target.closest("button, .btn");
+    if (!b || b.disabled) return;
+    const r = b.getBoundingClientRect(), d = document.createElement("div");
+    d.className = "quebra";
+    Object.assign(d.style, {left:r.left+"px", top:r.top+"px", width:r.width+"px", height:r.height+"px"});
+    document.body.append(d);
+    let i = 0;
+    const t = setInterval(() => {
+      if (i === fases.length) { clearInterval(t); d.remove(); }
+      else d.style.backgroundImage = `url(${fases[i++]})`;
+    }, 30);
+  });
+})();
+</script>
+</body>
+</html>
